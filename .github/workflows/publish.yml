@@ -97,7 +97,7 @@ jobs:
           chmod 600 $HOME/.ssh/id_ed25519_*
 
           ssh-keyscan github.com >> $HOME/.ssh/known_hosts
-          ssh-keyscan bitbucket.org >> $HOME/.ssh/known_hosts
+          ssh-keyscan ssh.bitbucket.org >> $HOME/.ssh/known_hosts
 
           cat >> $HOME/.ssh/config <<'EOF'
           Host github.com
@@ -106,6 +106,7 @@ jobs:
             StrictHostKeyChecking accept-new
 
           Host bitbucket.org
+            HostName ssh.bitbucket.org
             IdentityFile ~/.ssh/id_ed25519_bb
             IdentitiesOnly yes
             StrictHostKeyChecking accept-new
