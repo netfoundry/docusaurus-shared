@@ -539,10 +539,10 @@ const config: Config = {
                 {
                     // zrok 1.0 and 1.1 versioned docs
                     pathPrefix: '/docs/zrok/1.',
-                    message: `zrok v1 will be deprecated soon. We recommend moving to zrok v2. See Migrate from v1 to v2.`,
+                    message: `zrok will be deprecated soon. To continue using zrok, you need to migrate to zrok2.`,
                     type: 'warning',
                     links: [
-                        { text: 'Migrate from v1 to v2', href: '/docs/zrok/how-tos/migration/migrate-v1-to-v2' },
+                        { text: 'migrate to zrok2', href: '/docs/zrok/how-tos/migration/migrate-v1-to-v2' },
                     ],
                 },
                 {
