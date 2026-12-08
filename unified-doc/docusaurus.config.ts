@@ -537,6 +537,15 @@ const config: Config = {
             // most-specific first: /maint and /active must precede the root catch-all for Latest.
             versionBanners: [
                 {
+                    // zrok 1.0 and 1.1 versioned docs
+                    pathPrefix: '/docs/zrok/1.',
+                    message: `zrok v1 will be deprecated soon. To continue using zrok, you need to migrate to zrok2.`,
+                    type: 'warning',
+                    links: [
+                        { text: 'migrate to zrok2', href: '/docs/zrok/how-tos/migration/migrate-v1-to-v2' },
+                    ],
+                },
+                {
                     pathPrefix: '/docs/openziti/maint',
                     message: `Maintenance LTS (1.6.x) — receives security fixes and critical production defect patches only. See the release policy for more information. For active support, see Active LTS (2.0.x). For the newest features, see Latest.`,
                     type: 'warning',
