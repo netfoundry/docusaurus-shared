@@ -346,6 +346,7 @@ const config: Config = {
                                 '@openziti':         path.resolve(__dirname, `${openziti}/docusaurus`),
                                 '@openziti_remotes': path.resolve(__dirname, `${openziti}/docusaurus/docs/_remotes`),
                                 '@frontdoor': path.resolve(__dirname, `${frontdoor}/docusaurus`),
+                                '@frontdoordocs': path.resolve(__dirname, `${frontdoor}/docusaurus`),
                                 '@selfhosted': path.resolve(__dirname, `${selfhosted}/docusaurus`),
                                 '@zlan': path.resolve(__dirname, `${zlan}/docusaurus`),
                                 '@zrok': path.resolve(__dirname, `${zrokRoot}`),
