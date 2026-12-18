@@ -16,7 +16,7 @@
 // OPTIONS
 //   --ziti-doc-branch=BRANCH        Branch for openziti/ziti-doc                     (default: main)
 //   --zrok-branch=BRANCH            Branch for openziti/zrok                          (default: main)
-//   --frontdoor-branch=BRANCH       Branch for netfoundry/frontdoor                  (default: feature/initial-docs)
+//   --frontdoor-branch=BRANCH       Branch for netfoundry/frontdoor                  (default: develop)
 //   --selfhosted-branch=BRANCH      Branch for netfoundry/k8s-on-prem-installations  (default: main)
 //   --zlan-branch=BRANCH            Branch for netfoundry/zlan                        (default: main)
 //   --platform-branch=BRANCH        Branch for netfoundry/platform-doc               (default: main)
@@ -134,7 +134,7 @@ const USAGE = `Usage: node build-docs.mjs [OPTIONS] — see header of build-docs
 const branches = {
   zitiDoc        : "main",
   zrok           : "main",
-  frontdoor      : "feature/initial-docs",
+  frontdoor      : "develop",
   selfhosted     : "main",
   zlan           : "main",
   platform       : "main",
