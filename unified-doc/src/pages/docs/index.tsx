@@ -124,7 +124,7 @@ export default function Home(): ReactNode {
                                         <ul>
                                             <li><Link to={useBaseUrl('/docs/selfhosted/support/troubleshooting')}>NetFoundry Troubleshooting</Link></li>
                                             <li><Link to={useBaseUrl('/docs/selfhosted/support/troubleshooting')}>Self-Hosted Troubleshooting</Link></li>
-                                            <li><Link to={useBaseUrl('/docs/frontdoor/learn/health-checks')}>Frontdoor Troubleshooting</Link></li>
+                                            <li><Link to={useBaseUrl('/docs/frontdoor/support/troubleshooting')}>Frontdoor Troubleshooting</Link></li>
                                             <li><Link to={useBaseUrl('/docs/openziti/learn/identity-providers')}>OpenZiti FAQ</Link></li>
                                             <li><Link to={useBaseUrl('/docs/zlan/intro')}>zLAN FAQ</Link></li>
                                         </ul>

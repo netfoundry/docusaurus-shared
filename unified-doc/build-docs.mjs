@@ -16,7 +16,7 @@
 // OPTIONS
 //   --ziti-doc-branch=BRANCH        Branch for openziti/ziti-doc                     (default: main)
 //   --zrok-branch=BRANCH            Branch for openziti/zrok                          (default: main)
-//   --frontdoor-branch=BRANCH       Branch for netfoundry/zrok-connector             (default: develop)
+//   --frontdoor-branch=BRANCH       Branch for netfoundry/frontdoor                  (default: develop)
 //   --selfhosted-branch=BRANCH      Branch for netfoundry/k8s-on-prem-installations  (default: main)
 //   --zlan-branch=BRANCH            Branch for netfoundry/zlan                        (default: main)
 //   --platform-branch=BRANCH        Branch for netfoundry/platform-doc               (default: main)
@@ -32,7 +32,7 @@
 //
 // ENVIRONMENT VARIABLES
 //   GH_ZITI_CI_REPO_ACCESS_PAT   GitHub PAT for ziti-doc and zlan (falls back to SSH)
-//   BB_REPO_TOKEN_FRONTDOOR      Bitbucket token for zrok-connector (falls back to SSH)
+//   BB_REPO_TOKEN_FRONTDOOR      Bitbucket token for frontdoor (falls back to SSH)
 //   BB_REPO_TOKEN_ONPREM         Bitbucket token for k8s-on-prem-installations (falls back to SSH)
 //   BB_REPO_TOKEN_PLATFORM_DOC       Bitbucket token for platform-doc (falls back to SSH)
 //   BB_REPO_TOKEN_DATA_CONNECTOR     Bitbucket token for nf-data-connector (falls back to SSH)
@@ -235,13 +235,13 @@ function authUrl(url) {
     console.error("🔑 Using SSH for self-hosted");
     return "git@bitbucket.org:netfoundry/k8s-on-prem-installations.git";
   }
-  if (url.includes("zrok-connector")) {
+  if (url.includes("netfoundry/frontdoor.git")) {
     if (process.env.BB_REPO_TOKEN_FRONTDOOR) {
       console.error("🔑 Using BB_REPO_TOKEN_FRONTDOOR token");
-      return bb("netfoundry/zrok-connector.git", process.env.BB_REPO_TOKEN_FRONTDOOR);
+      return bb("netfoundry/frontdoor.git", process.env.BB_REPO_TOKEN_FRONTDOOR);
     }
     console.error("🔑 Using SSH for frontdoor");
-    return "git@bitbucket.org:netfoundry/zrok-connector.git";
+    return "git@bitbucket.org:netfoundry/frontdoor.git";
   }
   if (url.includes("ziti-doc")) {
     if (process.env.GH_ZITI_CI_REPO_ACCESS_PAT) {
@@ -508,7 +508,7 @@ if (clean) {
   }
 }
 
-cloneOrUpdate("https://bitbucket.org/netfoundry/zrok-connector.git", "frontdoor", branches.frontdoor);
+cloneOrUpdate("https://bitbucket.org/netfoundry/frontdoor.git", "frontdoor", branches.frontdoor);
 cloneOrUpdate("https://bitbucket.org/netfoundry/k8s-on-prem-installations.git", "selfhosted", branches.selfhosted);
 cloneOrUpdate("https://github.com/openziti/ziti-doc.git", "openziti", branches.zitiDoc);
 cloneOrUpdate("https://github.com/netfoundry/zlan.git", "zlan", branches.zlan);
